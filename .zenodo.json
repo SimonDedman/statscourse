@@ -1,0 +1,26 @@
+{
+  "title": "statscourse: teaching materials for a graduate statistics course in R",
+  "upload_type": "software",
+  "description": "Slides and R scripts for the Florida International University graduate statistics course (Spring 2026): data wrangling, exploration, species distribution modelling with tidymodels and boosted regression trees, and causal modelling with DAGs and structural equation models.",
+  "creators": [
+    {
+      "name": "Dedman, Simon",
+      "orcid": "0000-0002-9108-972X",
+      "affiliation": "Florida International University"
+    },
+    {
+      "name": "Harborne, Alastair R.",
+      "orcid": "0000-0002-6818-8615",
+      "affiliation": "Florida International University"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "notes": "Slides, lecture text, and figures are licensed CC BY 4.0; R code is licensed MIT (see LICENSE.md in the archive).",
+  "keywords": [
+    "statistics",
+    "teaching",
+    "R",
+    "species distribution models",
+    "causal inference"
+  ]
+}
