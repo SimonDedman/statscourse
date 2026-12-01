@@ -1,6 +1,6 @@
 Package: statscourse
 Title: Teaching Materials for a Graduate Statistics Course in R
-Version: 1.0.0
+Version: 1.0.2
 Authors@R: c(
     person("Simon", "Dedman", , "simondedman@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-9108-972X")),
