@@ -1,6 +1,8 @@
 
 # statscourse
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24732352.svg)](https://doi.org/10.5281/zenodo.24732352)
+
 Teaching materials for the FIU graduate statistics course (Spring 2026), covering data wrangling, exploration, and species distribution modelling with R.
 
 ## Lectures

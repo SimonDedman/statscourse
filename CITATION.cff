@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
+doi: "10.5281/zenodo.24732352"
 title: "statscourse: teaching materials for a graduate statistics course in R"
 abstract: >-
   Slides and R scripts for the Florida International University graduate statistics course
