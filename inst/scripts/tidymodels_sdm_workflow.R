@@ -258,7 +258,8 @@ tune_results <- tune::tune_grid(
   brt_wf,
   resamples = spatial_folds,
   grid = brt_grid,
-  metrics = yardstick::metric_set(yardstick::roc_auc, yardstick::accuracy),
+  # mcc and sedi included so slide 20's select_best(metric = selection_metric) can find them
+  metrics = yardstick::metric_set(yardstick::roc_auc, yardstick::accuracy, yardstick::mcc, sedi),
   control = tune::control_grid(save_pred = TRUE)
 )
 

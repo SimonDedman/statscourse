@@ -1,28 +1,4 @@
-# 02_transform.R ####
-# Author: Simon Dedman
-# Date: 2026-01-28
-# Purpose: Test assumptions and transform data as needed
-#
-# Description:
-#   1. Test assumptions (homogeneity, normality)
-#   2. Diagnostic plots (residuals, QQ)
-#   3. Distributional transformations (log, sqrt, reciprocal, power, arcsin)
-#   4. Outlier handling (winsorize)
-#   5. Scaling for modeling (stdize, range_stdize)
-#   6. Encoding categorical variables (one-hot)
-#
-# Inputs:
-#   - Cleaned data from 01_tidy-data.R
-#
-# Outputs:
-#   - Diagnostic plots in outputs/02_transform/
-#   - Transformed data objects
-
-
-
-
-# Functions ####
-## Assumption test functions ####
+# Helper functions from the 02_transform.R lecture script.
 
 #' Test homogeneity of variance
 #' Runs Bartlett and Levene tests
@@ -30,6 +6,7 @@
 #' @param data Data frame
 #' @return List with test results
 #'
+#' @export
 test_homogeneity <- function(formula, data) {
   bartlett_result <- bartlett.test(formula, data = data)
   levene_result <- car::leveneTest(formula, data = data)
@@ -45,6 +22,7 @@ test_homogeneity <- function(formula, data) {
 #' @param x Numeric vector (typically residuals)
 #' @return Test result
 #'
+#' @export
 test_normality <- function(x) {
   x <- x[!is.na(x)]
   n <- length(x)
@@ -61,21 +39,19 @@ test_normality <- function(x) {
   }
 }
 
-
-## Diagnostic plot functions ####
-
 #' Plot residuals vs fitted values
 #' @param model Fitted model object
 #' @param output_path Optional path to save plot
 #' @return ggplot object
 #'
+#' @export
 plot_residuals_fitted <- function(model, output_path = NULL) {
   df <- data.frame(
     fitted = fitted(model),
     residuals = residuals(model)
   )
 
-  p <- ggplot2::ggplot(df, ggplot2::aes(x = fitted, y = residuals)) +
+  p <- ggplot2::ggplot(df, ggplot2::aes(x = .data$fitted, y = .data$residuals)) +
     ggplot2::geom_point(alpha = 0.5) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed", color = "red") +
     ggplot2::geom_smooth(method = "loess", se = FALSE, color = "blue") +
@@ -93,12 +69,12 @@ plot_residuals_fitted <- function(model, output_path = NULL) {
   return(p)
 }
 
-
 #' Plot histogram of residuals
 #' @param residuals Numeric vector of residuals
 #' @param output_path Optional path to save plot
 #' @return ggplot object
 #'
+#' @export
 plot_residuals_histogram <- function(residuals, output_path = NULL) {
   df <- data.frame(residuals = residuals)
 
@@ -123,6 +99,7 @@ plot_residuals_histogram <- function(residuals, output_path = NULL) {
 #' @param output_path Optional path to save plot
 #' @return ggplot object
 #'
+#' @export
 plot_qq <- function(residuals, output_path = NULL) {
   df <- data.frame(residuals = residuals)
 
@@ -143,15 +120,13 @@ plot_qq <- function(residuals, output_path = NULL) {
   return(p)
 }
 
-
-## Distributional transformation functions ####
-
 #' Log transformation (safe for zeros)
 #' @param x Numeric vector
 #' @param base Log base (default: natural log)
 #' @param add_constant Value to add before log if zeros present (default: 1)
 #' @return Transformed vector with attributes for reversal
 #'
+#' @export
 transform_log <- function(x, base = exp(1), add_constant = 1) {
   has_zeros <- any(x == 0, na.rm = TRUE)
   has_negatives <- any(x < 0, na.rm = TRUE)
@@ -169,11 +144,11 @@ transform_log <- function(x, base = exp(1), add_constant = 1) {
   return(x_trans)
 }
 
-
 #' Reverse log transformation
 #' @param x Log-transformed vector
 #' @return Original scale values
 #'
+#' @export
 untransform_log <- function(x) {
   base <- attr(x, "base")
   add_constant <- attr(x, "add_constant")
@@ -182,12 +157,12 @@ untransform_log <- function(x) {
   return(x_orig)
 }
 
-
 #' Square root transformation
 #' @param x Numeric vector
 #' @param add_constant Value to add if zeros/negatives (default: 0)
 #' @return Transformed vector with attributes
 #'
+#' @export
 transform_sqrt <- function(x, add_constant = 0) {
   min_val <- min(x, na.rm = TRUE)
 
@@ -202,11 +177,11 @@ transform_sqrt <- function(x, add_constant = 0) {
   return(x_trans)
 }
 
-
 #' Reverse square root transformation
 #' @param x Sqrt-transformed vector
 #' @return Original scale values
 #'
+#' @export
 untransform_sqrt <- function(x) {
   add_constant <- attr(x, "add_constant")
   if (is.null(add_constant)) stop("Missing transformation attributes")
@@ -214,12 +189,12 @@ untransform_sqrt <- function(x) {
   return(x_orig)
 }
 
-
 #' Reciprocal transformation
 #' @param x Numeric vector
 #' @param add_constant Value to add if zeros (default: 1)
 #' @return Transformed vector with attributes
 #'
+#' @export
 transform_reciprocal <- function(x, add_constant = 1) {
   has_zeros <- any(x == 0, na.rm = TRUE)
 
@@ -233,11 +208,11 @@ transform_reciprocal <- function(x, add_constant = 1) {
   return(x_trans)
 }
 
-
 #' Reverse reciprocal transformation
 #' @param x Reciprocal-transformed vector
 #' @return Original scale values
 #'
+#' @export
 untransform_reciprocal <- function(x) {
   add_constant <- attr(x, "add_constant")
   if (is.null(add_constant)) stop("Missing transformation attributes")
@@ -246,12 +221,12 @@ untransform_reciprocal <- function(x) {
   return(x_orig)
 }
 
-
 #' Power transformation
 #' @param x Numeric vector
 #' @param power Power to raise to (default: 2)
 #' @return Transformed vector with attributes
 #'
+#' @export
 transform_power <- function(x, power = 2) {
   x_trans <- x^power
   attr(x_trans, "power") <- power
@@ -259,11 +234,11 @@ transform_power <- function(x, power = 2) {
   return(x_trans)
 }
 
-
 #' Reverse power transformation
 #' @param x Power-transformed vector
 #' @return Original scale values
 #'
+#' @export
 untransform_power <- function(x) {
   power <- attr(x, "power")
   if (is.null(power)) stop("Missing transformation attributes")
@@ -272,12 +247,12 @@ untransform_power <- function(x) {
   return(x_orig)
 }
 
-
 #' Arcsin (angular) transformation for proportions
 #' @param x Numeric vector of proportions (0-1)
 #' @param n Sample size (for edge corrections)
 #' @return Transformed vector
 #'
+#' @export
 transform_arcsin <- function(x, n = NULL) {
   if (any(x < 0 | x > 1, na.rm = TRUE)) {
     stop("Arcsin transformation requires values between 0 and 1")
@@ -291,18 +266,15 @@ transform_arcsin <- function(x, n = NULL) {
   return(x_trans)
 }
 
-
 #' Reverse arcsin transformation
 #' @param x Arcsin-transformed vector
 #' @return Original proportions
 #'
+#' @export
 untransform_arcsin <- function(x) {
   x_orig <- sin(x)^2
   return(x_orig)
 }
-
-
-## Outlier functions ####
 
 #' Winsorize outliers
 #' Replace extreme values with specified percentile values
@@ -311,6 +283,7 @@ untransform_arcsin <- function(x) {
 #' @param probs Lower and upper probability thresholds (default: c(0.05, 0.95))
 #' @return Winsorized vector with attributes
 #'
+#' @export
 winsorize <- function(x, probs = c(0.05, 0.95)) {
   limits <- quantile(x, probs = probs, na.rm = TRUE)
   x_wins <- x
@@ -323,15 +296,13 @@ winsorize <- function(x, probs = c(0.05, 0.95)) {
   return(x_wins)
 }
 
-
-## Scaling functions ####
-
 #' Standardize to 0-1 scale (centre, scale to SD, rescale)
 #' Centres around mean, scales to SD, then rescales to 0:1
 #' Stores attributes for reverse transformation
 #' @param x Numeric vector to standardize
 #' @return Standardized vector with attributes for reversal
 #'
+#' @export
 stdize <- function(x) {
   orig_mean <- mean(x, na.rm = TRUE)
   orig_sd <- sd(x, na.rm = TRUE)
@@ -359,6 +330,7 @@ stdize <- function(x) {
 #' @param x Standardized vector (with attributes from stdize)
 #' @return Original scale values
 #'
+#' @export
 unstdize <- function(x) {
   orig_mean <- attr(x, "orig_mean")
   orig_sd <- attr(x, "orig_sd")
@@ -381,6 +353,7 @@ unstdize <- function(x) {
 #' @param x Numeric vector to standardize
 #' @return Range-standardized vector (0-1) with attributes for reversal
 #'
+#' @export
 range_stdize <- function(x) {
   orig_min <- min(x, na.rm = TRUE)
   orig_max <- max(x, na.rm = TRUE)
@@ -390,11 +363,11 @@ range_stdize <- function(x) {
   return(x_final)
 }
 
-
 #' Reverse range standardization
 #' @param x Range-standardized vector (with attributes from range_stdize)
 #' @return Original scale values
 #'
+#' @export
 unrange_stdize <- function(x) {
   orig_min <- attr(x, "orig_min")
   orig_max <- attr(x, "orig_max")
@@ -402,9 +375,6 @@ unrange_stdize <- function(x) {
   x_orig <- x * (orig_max - orig_min) + orig_min
   return(x_orig)
 }
-
-
-## Encoding functions ####
 
 #' One-hot encode a categorical column
 #' Creates dummy variables using tidyverse map/unnest approach
@@ -416,8 +386,10 @@ unrange_stdize <- function(x) {
 #'
 #' @examples
 #' iris |> one_hot_encode(Species)
+#' df <- data.frame(category = c("a", "b", "a"), value = 1:3)
 #' df |> one_hot_encode(category, drop_original = FALSE)
 #'
+#' @export
 one_hot_encode <- function(df, col, drop_original = TRUE) {
   col_name <- rlang::ensym(col)
   col_str <- rlang::as_string(col_name)
@@ -445,72 +417,3 @@ one_hot_encode <- function(df, col, drop_original = TRUE) {
   return(df)
 }
 
-
-
-
-# Load data ####
-# Load cleaned data from previous script
-# source(here::here("R", "01_tidy-data.R"))
-# Or load saved data:
-# load(here::here("data", "cleaned_data.rda"))
-
-
-
-
-# Test assumptions ####
-## Example usage ####
-# Fit a model first
-# model <- lm(response ~ predictor, data = df)
-
-# Test homogeneity of variance
-# test_homogeneity(response ~ group, data = df)
-
-# Test normality of residuals
-# test_normality(residuals(model))
-
-# Plot diagnostics
-# plot_residuals_fitted(model, here::here("outputs", "02_transform", "residuals_fitted.png"))
-# plot_residuals_histogram(residuals(model), here::here("outputs", "02_transform", "residuals_hist.png"))
-# plot_qq(residuals(model), here::here("outputs", "02_transform", "qq_plot.png"))
-
-
-
-
-# Apply distributional transformations ####
-## Example usage ####
-# Log transform
-# df$var_log <- transform_log(df$var)
-# df$var_original <- untransform_log(df$var_log)
-
-# Square root transform
-# df$var_sqrt <- transform_sqrt(df$var)
-# df$var_original <- untransform_sqrt(df$var_sqrt)
-
-
-
-
-# Handle outliers ####
-## Example usage ####
-# df$var_wins <- winsorize(df$var, probs = c(0.05, 0.95))
-
-
-
-
-# Scale for modeling ####
-## Example usage ####
-# Standardize (0-1 with SD scaling)
-# df$var_std <- stdize(df$var)
-# df$var_original <- unstdize(df$var_std)
-
-# Range standardize (simple 0-1)
-# df$var_range <- range_stdize(df$var)
-# df$var_original <- unrange_stdize(df$var_range)
-
-
-
-
-# Encode categorical variables ####
-## Example usage ####
-# df_encoded <- df |>
-#   one_hot_encode(category1) |>
-#   one_hot_encode(category2)

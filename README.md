@@ -9,9 +9,9 @@ Teaching materials for the FIU graduate statistics course (Spring 2026), coverin
 
 | # | Topic | Slides | Script |
 |---|-------|--------|--------|
-| 04 | Tidy Data | [PDF slides](https://simondedman.github.io/statscourse/lectures/lecture04_data_wrangling.pdf) | [R/01_tidy-data.R](R/01_tidy-data.R) |
-| 04 | Data Transformation | | [R/02_transform.R](R/02_transform.R) |
-| 08 | TidyModels, BRTs & SDMs | [HTML slides](https://simondedman.github.io/statscourse/lectures/tidymodels_sdm_workflow.html) | [R/tidymodels_sdm_workflow.R](R/tidymodels_sdm_workflow.R) |
+| 04 | Tidy Data | [PDF slides](https://simondedman.github.io/statscourse/lectures/lecture04_data_wrangling.pdf) | [inst/scripts/01_tidy-data.R](inst/scripts/01_tidy-data.R) |
+| 04 | Data Transformation | | [inst/scripts/02_transform.R](inst/scripts/02_transform.R) |
+| 08 | TidyModels, BRTs & SDMs | [HTML slides](https://simondedman.github.io/statscourse/lectures/tidymodels_sdm_workflow.html) | [inst/scripts/tidymodels_sdm_workflow.R](inst/scripts/tidymodels_sdm_workflow.R) |
 | 11 | Causal Modelling, DAGs & SEMs | [PDF slides](https://simondedman.github.io/statscourse/lectures/lecture11_causal_dags_sems.pdf) | |
 
 ## Lecture 08: TidyModels for Species Distribution Modelling
@@ -78,6 +78,16 @@ pak::pak("SimonDedman/statscourse")
 - Allouche et al. (2006). [Assessing the accuracy of SDMs: TSS](https://doi.org/10.1111/j.1365-2664.2006.01214.x). *Journal of Applied Ecology*.
 - Wunderlich et al. (2019). [Two alternative evaluation metrics to replace TSS](https://doi.org/10.3897/natureconservation.35.33918). *Nature Conservation*.
 - Chicco & Jurman (2020). [MCC more reliable than balanced accuracy and F1](https://doi.org/10.1186/s13040-021-00244-z). *BioData Mining*.
+
+
+## Installing the helper functions
+
+The lecture scripts are in `inst/scripts/`. The helper functions they use (plotting, assumption tests, transformations, scaling, and one-hot encoding) are in the package, documented in [R/plot_helpers.R](R/plot_helpers.R) and [R/transform_helpers.R](R/transform_helpers.R), along with the example datasets:
+
+```r
+remotes::install_github("SimonDedman/statscourse")
+library(statscourse)
+```
 
 ## Licence
 

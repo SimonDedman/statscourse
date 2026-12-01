@@ -7,3 +7,4 @@
 ^lectures$
 ^outputs$
 ^\.zenodo\.json$
+^\.github$
