@@ -2,3 +2,7 @@
 ^\.Rproj\.user$
 ^data-raw$
 ^CITATION\.cff$
+^LICENSE\.md$
+^LICENSE-CC-BY$
+^lectures$
+^outputs$

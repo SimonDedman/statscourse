@@ -1,11 +1,18 @@
 Package: statscourse
-Title: What the Package Does (One Line, Title Case)
-Version: 0.0.0.9000
-Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
+Title: Teaching Materials for a Graduate Statistics Course in R
+Version: 1.0.0
+Authors@R: c(
+    person("Simon", "Dedman", , "simondedman@gmail.com", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-9108-972X")),
+    person("Alastair R.", "Harborne", role = "aut",
+           comment = c(ORCID = "0000-0002-6818-8615"))
+  )
+Description: Slides, R scripts, example data, and helper functions for the
+    Florida International University graduate statistics course (Spring 2026):
+    data wrangling, exploration, species distribution modelling with
+    tidymodels and boosted regression trees, and causal modelling with
+    directed acyclic graphs and structural equation models.
+License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3

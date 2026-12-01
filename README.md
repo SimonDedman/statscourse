@@ -79,4 +79,4 @@ pak::pak("SimonDedman/statscourse")
 
 ## Licence
 
-Slides, lecture text, and figures: [CC BY 4.0](LICENSE-CC-BY). R code: [MIT](LICENSE).
+Slides, lecture text, and figures: [CC BY 4.0](LICENSE-CC-BY). R code: [MIT](LICENSE.md).
