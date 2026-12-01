@@ -76,3 +76,7 @@ pak::pak("SimonDedman/statscourse")
 - Allouche et al. (2006). [Assessing the accuracy of SDMs: TSS](https://doi.org/10.1111/j.1365-2664.2006.01214.x). *Journal of Applied Ecology*.
 - Wunderlich et al. (2019). [Two alternative evaluation metrics to replace TSS](https://doi.org/10.3897/natureconservation.35.33918). *Nature Conservation*.
 - Chicco & Jurman (2020). [MCC more reliable than balanced accuracy and F1](https://doi.org/10.1186/s13040-021-00244-z). *BioData Mining*.
+
+## Licence
+
+Slides, lecture text, and figures: [CC BY 4.0](LICENSE-CC-BY). R code: [MIT](LICENSE).

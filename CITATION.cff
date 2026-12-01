@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "statscourse: teaching materials for a graduate statistics course in R"
+abstract: >-
+  Slides and R scripts for the Florida International University graduate statistics course
+  (Spring 2026): data wrangling, exploration, species distribution modelling with
+  tidymodels and boosted regression trees, and causal modelling with DAGs and structural
+  equation models.
+authors:
+  - family-names: Dedman
+    given-names: Simon
+    orcid: "https://orcid.org/0000-0002-9108-972X"
+    affiliation: "Florida International University"
+  - family-names: Harborne
+    given-names: Alastair R.
+    orcid: "https://orcid.org/0000-0002-6818-8615"
+    affiliation: "Florida International University"
+repository-code: "https://github.com/SimonDedman/statscourse"
+url: "https://simondedman.github.io/statscourse/"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - statistics
+  - teaching
+  - R
+  - species distribution models
+  - causal inference
